@@ -1,0 +1,4 @@
+dist/
+strumenti/test/risultati/
+__pycache__/
+node_modules/

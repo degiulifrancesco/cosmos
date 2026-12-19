@@ -1,0 +1,126 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>COSMOS · Terra e orbite</title>
+<link rel="preload" href="assets/font/IBMPlexSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/cosmos.css">
+<header><b><i></i>COSMOS</b><nav></nav><button onclick="help.showModal()">Guida</button></header>
+<div id="catalog" hidden></div><main><aside id="panel"></aside><section id="stage"><canvas id="view"></canvas><canvas id="annotations" hidden></canvas><canvas id="detail" width="360" height="360"></canvas><canvas id="year" width="372" height="372" hidden></canvas><div id="labels" hidden><canvas id="leaders"></canvas></div><canvas id="mapText"></canvas><button id="satellite" onclick="switchSat()"><canvas id="orbitals" width="600" height="600"></canvas><b id="count"></b><span id="iss">ISS · dal 1998</span><sub>Terra · tocca per zoom</sub></button><div id="legend">Linea chiara · Rotta selezionata<br>Posizioni e tempi illustrativi</div><div id="tag"></div><div id="tools"><button id="satToggle" onclick="$('satellite').hidden=!$('satellite').hidden;dirty=true;this.textContent=$('satellite').hidden?'Mostra satelliti':'Nascondi satelliti'">Nascondi satelliti</button><button onclick="zoom(.8)">−</button><button onclick="zoom(1.25)">+</button><button onclick="home()">Centra</button><button onclick="topView()">Polo nord</button></div><div id="caption"></div></section></main>
+<div id="strip"><button onclick="goLaunch(Math.floor(t)-1)">‹</button><div id="ticks"></div><button onclick="goLaunch(Math.floor(t)+1)">›</button></div><footer><button id="play" onclick="toggle()">Avvia</button><button onclick="start()" aria-label="Ricomincia">↺</button><input id="bar" type="range" min="0" step="any" aria-label="Tempo"><span id="clock"></span><select id="rate" aria-label="Velocità di lettura"><option>0.25×</option><option selected>1×</option><option>4×</option></select></footer>
+<dialog id="help"><button onclick="help.close()">Chiudi</button><h2>Esplorare COSMOS</h2><p>Seleziona Conoscenza o Tecnologia e usa il menu per cambiare percorso. In Tecnologia seleziona un laboratorio dal menu. Trascina i modelli per ruotarli e usa il cursore in basso per esplorare il lancio, i segnali o la rotazione dei singoli veicoli. I vincoli progettuali dei satelliti sono esempi didattici. In Tecnologia puoi leggere le esplorazioni in ordine cronologico o confrontarle per problema tecnico. Trascina per ruotare la scena. Usa la rotella o i pulsanti per avvicinarti. La linea verde unisce il satellite geostazionario al punto sull’equatore a 15° E. Prova a passare da Spazio a Terra durante la riproduzione.</p><p>Nel laboratorio Moti terrestri i cursori modificano le velocità angolari. In Esplorazioni la sequenza segue gli anni di lancio, con tappe equidistanti. Il cursore percorre un intervallo diverso per ogni laboratorio. A velocità 1× l’intero intervallo dura 40 secondi nei laboratori. La cronologia avanza di un lancio ogni 12 secondi. Le date sono reali, gli intervalli hanno larghezza uniforme. Le rotte sono schemi narrativi, con sorvoli selezionati e durate compresse. Le scie mostrano lo storico e non indicano veicoli ancora operativi. I pianeti restano fermi per rendere leggibile il confronto. Le immagini sono ricostruzioni artistiche e possono semplificare dettagli tecnici. Il riferimento storico della ISS è il primo modulo, mentre l’immagine mostra una configurazione successiva.</p><p>Un punto per ciascun carico utile terrestre PAY/EA presente nel <a href="https://celestrak.org/pub/satcat.csv">catalogo CelesTrak</a> tra lancio e rientro, inclusi quelli inattivi. Ultimo lancio della copia locale 16 dicembre 2026. Posizioni simboliche con quote compresse e inclinazioni indicative, valori sostitutivi per dati assenti. Non si tratta di tracciamento in tempo reale. Sono esclusi detriti e stadi dei razzi. I marcatori dei satelliti sono ingranditi.</p><p>Modello didattico geocentrico. Raggio equatoriale 6.378 km, parametro gravitazionale 398.600 km³/s². Orbite equatoriali ideali. Alla distanza r dal centro, la velocità di fuga vale √(2GM/r), circa 1,414 volte la velocità circolare. Le traiettorie molto estese si interrompono a nove raggi terrestri. La caduta parte con velocità inerziale e trascura l’atmosfera. La vista lunare mantiene fissa la direzione del Sole e riproduce il mese sinodico medio. Non simula eclissi. La mappa orbitale mostra la Terra vista dal nord e mantiene fisse le direzioni nello spazio. Nella vista grande la camera segue la direzione del Sole. La rotazione didattica compie un solo giro apparente in un anno e si può fermare. Le date dei solstizi e degli equinozi sono approssimate. Per le stagioni si usa un’orbita ellittica media con anno di 365 giorni. Durata del giorno geometrica, senza rilievi né rifrazione.</p><p><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL · Orbite</a> · <a href="https://pubs.usgs.gov/gip/dynamic/inside.html">USGS · Terra</a> · <a href="https://github.com/jeromeetienne/threex.planets">THREEx.Planets · Texture illustrative</a></p><p>Risorse incorporate da Three.js r160 e dalle texture degli esempi Three.js, Terra e Luna. Carattere IBM Plex Sans. <a href="https://science.nasa.gov/moon/facts/">NASA · Luna</a></p></dialog>
+<script src="lib/three.min.js"></script>
+<script src="dati/satelliti.js"></script>
+<script src="js/app.js"></script>
+<!-- The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+ -->
+</html>
