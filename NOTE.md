@@ -7,7 +7,7 @@ Le fasi e le sezioni citate sono quelle di `documenti/revisione-v07.pdf`.
 
 | Fase | Stato |
 |---|---|
-| 0 · Struttura | in corso: separazione dei file e test fatti; restano registro dei laboratori, indirizzi propri, pulizia |
+| 0 · Struttura | in corso: separazione dei file, test e pubblicazione fatti; restano registro dei laboratori, indirizzi propri, pulizia |
 | 1 · Il ponte | da fare |
 | 2 · La classe | da fare |
 | 3 · La storia | da fare |
@@ -40,6 +40,9 @@ sono identici pixel per pixel alla v07; nessun errore in console; 15 valori fisi
 7. **Correzioni visibili rinviate alla fase 1** (titolo della pagina, «min», numerazione…),
    per poter confrontare la ristrutturazione pixel per pixel con la v07.
 8. **Licenza del progetto non ancora scelta** (decisione aperta n. 5 della revisione).
+9. **Messaggio se manca la grafica 3D.** Se il browser non offre WebGL (disattivato, vecchio,
+   bloccato dall’amministratore), al posto della pagina vuota compare una spiegazione con cosa provare.
+   Con WebGL attivo nulla cambia: il confronto con la v07 resta identico pixel per pixel.
 
 ## Prossimi passi
 
