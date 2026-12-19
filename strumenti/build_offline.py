@@ -22,6 +22,8 @@ def data_uri(percorso):
 
 html = leggi('index.html')
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
+# Nel sito il catalogo dei satelliti si scarica all'apertura di Esplorazioni; nel file unico è già dentro.
+html = html.replace('<script src="js/core/registro.js">', '<script src="dati/satelliti.js"></script>\n<script src="js/core/registro.js">', 1)
 
 def css_in_linea(m):
     css = leggi(m.group(1))

@@ -68,7 +68,7 @@ def differenza(a, b):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--base', default='http://localhost:8765')
+    ap.add_argument('--base', default='http://127.0.0.1:8765')
     ap.add_argument('--sito', default='/docs/index.html')
     ap.add_argument('--soglia', type=float, default=0.002)
     ap.add_argument('--chrome', default='/usr/bin/google-chrome')

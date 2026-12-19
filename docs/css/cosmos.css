@@ -1,6 +1,6 @@
 @font-face {
   font-family: Plex;
-  src: url(../assets/font/IBMPlexSans.woff2) format('woff2');
+  src: url(../assets/font/IBMPlexSans.woff2) format("woff2");
 }
 * {
   box-sizing: border-box;
@@ -8,7 +8,6 @@
 body {
   margin: 0;
   color: #ebf4ff;
-  background: #040910;
   font:
     16px/1.42 Plex,
     Arial,
@@ -16,7 +15,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 body:before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
@@ -35,11 +34,9 @@ header,
 footer {
   margin: 0 3vw;
   justify-content: space-between;
-  height: 76px;
   border-bottom: 1px solid #ffffff20;
 }
 header b {
-  letter-spacing: 5px;
   font-weight: 400;
   font-size: 19px;
 }
@@ -54,7 +51,7 @@ b i {
   margin-right: 13px;
 }
 b i:after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 8px -7px;
   transform: rotate(-30deg);
@@ -84,7 +81,6 @@ button.active {
 main {
   display: grid;
   grid-template-columns: clamp(300px, 27vw, 400px) 1fr;
-  height: calc(100dvh - 156px);
   min-height: 540px;
 }
 aside {
@@ -93,11 +89,9 @@ aside {
   scrollbar-width: thin;
 }
 h1 {
-  font-size: clamp(28px, 2.6vw, 43px);
   line-height: 1.1;
   margin: 7px 0 18px;
   font-weight: 400;
-  letter-spacing: -1px;
 }
 small {
   font-size: 12px;
@@ -109,7 +103,6 @@ p {
   margin: 12px 0;
 }
 .card {
-  background: linear-gradient(130deg, #142438db, #0c1421b0);
   border: 1px solid #b2d8ff25;
   border-radius: 16px;
   padding: 15px;
@@ -124,7 +117,6 @@ p {
   font-size: 15px;
 }
 article {
-  padding: 8px 0;
   border-bottom: 1px solid #ffffff1a;
 }
 article:last-child {
@@ -187,11 +179,9 @@ canvas[hidden] {
 #caption {
   bottom: 9px;
   color: #acc4db;
-  font-size: 14px;
   pointer-events: none;
 }
 #tools button {
-  background: #081524cc;
   padding: 5px 12px;
 }
 #tag {
@@ -212,7 +202,6 @@ footer {
   min-width: 40px;
 }
 #play {
-  background: #a5ecde;
   color: #082126;
   width: 88px;
 }
@@ -239,26 +228,19 @@ a {
 @media (max-width: 850px) {
   header {
     flex-wrap: wrap;
-    height: auto;
-    padding: 10px 0;
-    gap: 6px;
   }
   nav {
     margin-top: 5px;
     width: 100%;
     overflow: auto;
-    gap: 1px;
   }
   nav button {
     flex: auto;
     white-space: nowrap;
-    padding: 7px;
-    font-size: 14px;
   }
   header > button {
     position: absolute;
     right: 4%;
-    top: 5px;
     padding: 4px 10px;
   }
   #detail {
@@ -268,7 +250,6 @@ a {
   main {
     display: flex;
     flex-direction: column;
-    height: auto;
   }
   section {
     order: -1;
@@ -284,7 +265,6 @@ a {
   footer {
     position: sticky;
     bottom: 0;
-    background: #08121f;
     margin: 0;
     height: 65px;
     padding: 6px;
@@ -300,9 +280,6 @@ a {
   }
   #clock {
     min-width: 76px;
-  }
-  #caption {
-    font-size: 12px;
   }
   #tools {
     top: 3px;
@@ -327,7 +304,6 @@ a {
 }
 #year {
   position: absolute;
-  width: clamp(130px, 17vw, 208px);
   right: 1.6%;
   top: 12%;
   border-radius: 50%;
@@ -389,7 +365,6 @@ article {
 }
 @media (max-width: 850px) {
   #year {
-    width: 95px;
     right: 1%;
     top: auto;
     bottom: -6px;
@@ -397,7 +372,6 @@ article {
   #caption {
     left: 10px;
     right: auto;
-    max-width: 60%;
   }
   #phase {
     width: 125px;
@@ -476,7 +450,6 @@ nav button {
 @media (max-width: 850px) {
   nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
   }
   nav button {
     padding: 5px;
@@ -555,10 +528,6 @@ output {
   float: right;
   color: #acf0df;
 }
-header nav button {
-  padding: 7px 8px;
-  font-size: 15px;
-}
 #facts {
   margin-top: 15px;
 }
@@ -572,28 +541,9 @@ header nav button {
   display: block;
   margin-top: 10px;
 }
-#caption {
-  max-width: 62%;
-}
-@media (min-width: 851px) and (max-width: 1210px) {
-  header nav {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  header nav button {
-    font-size: 13px;
-    padding: 4px;
-  }
-}
 @media (max-width: 850px) {
-  nav {
-    grid-template-columns: repeat(4, 1fr);
-  }
   header nav button {
     white-space: normal;
-    line-height: 1.15;
-    font-size: 12px;
-    padding: 5px 0;
   }
   body.reading main {
     display: block;
@@ -680,7 +630,9 @@ button:disabled {
 #strip {
   display: none;
 }
-.explore #stage > *:not(#view):not(#mapText):not(#satellite):not(#legend):not(#tools) {
+.explore
+  #stage
+  > *:not(#view):not(#mapText):not(#satellite):not(#legend):not(#tools) {
   display: none !important;
 }
 .explore #mapText {
@@ -732,7 +684,6 @@ button:disabled {
   display: block;
 }
 .explore main {
-  height: calc(100dvh - 211px);
   min-height: 480px;
   grid-template-columns: clamp(340px, 31vw, 510px) 1fr;
 }
@@ -785,7 +736,6 @@ button:disabled {
   min-width: 94px;
 }
 #levels button {
-  display: block;
   width: 100%;
   text-align: left;
   margin-top: 3px;
@@ -798,31 +748,17 @@ button:disabled {
 #daily[hidden] {
   display: none;
 }
-header nav button {
-  font-size: 14px;
-  padding: 7px;
-}
 @media (min-width: 851px) and (max-width: 1250px) {
   header nav {
-    display: grid;
     grid-template-columns: repeat(5, 1fr);
-  }
-  header nav button {
-    font-size: 13px;
-    padding: 4px;
   }
 }
 @media (max-width: 850px) {
   nav {
     grid-template-columns: repeat(3, 1fr);
   }
-  header nav button {
-    font-size: 13px;
-    padding: 4px;
-  }
   .explore main {
     display: flex;
-    height: auto;
   }
   .explore #stage {
     height: min(113vw, 53vh);
@@ -849,7 +785,6 @@ header nav button {
   }
   .explore #strip {
     position: sticky;
-    bottom: 65px;
     margin: 0;
     background: #08121f;
     z-index: 4;
@@ -1007,18 +942,10 @@ main {
   }
   header nav {
     width: 100%;
-    display: flex;
     overflow: visible;
   }
-  header nav button,
   header nav select {
-    padding: 7px 6px;
-    font-size: 13px;
-  }
-  header nav select {
-    min-width: 0;
     flex: 1;
-    width: 90px;
   }
   header nav {
     display: grid;
@@ -1264,7 +1191,6 @@ body.bench #stage > *:not(#view):not(#annotations):not(#tools):not(#caption) {
     font-size: 13px;
   }
 }
-
 /* Home: le due porte d'ingresso */
 #logo {
   cursor: pointer;
