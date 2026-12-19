@@ -1264,3 +1264,48 @@ body.bench #stage > *:not(#view):not(#annotations):not(#tools):not(#caption) {
     font-size: 13px;
   }
 }
+
+/* Home: le due porte d'ingresso */
+#logo {
+  cursor: pointer;
+}
+.homeTop {
+  max-width: 1300px;
+  margin: 4px auto 18px;
+}
+.homeTop h1 {
+  margin-top: 5px;
+}
+.homeCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 1300px;
+  margin: 0 auto;
+}
+.homeTile .tileText {
+  padding: 16px 20px 20px;
+}
+#catalog .homeTile h2 {
+  font-size: 30px;
+}
+.homeTile p {
+  font-size: 17px;
+  line-height: 1.45;
+  margin: 6px 0;
+}
+.photo.conoscenza {
+  background: url(../assets/home/conoscenza.jpg) center / cover;
+}
+@media (max-width: 800px) {
+  .homeCards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  #catalog .homeTile h2 {
+    font-size: 24px;
+  }
+  .homeTile p {
+    font-size: 15px;
+  }
+}

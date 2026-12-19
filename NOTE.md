@@ -8,7 +8,7 @@ Le fasi e le sezioni citate sono quelle di `documenti/revisione-v07.pdf`.
 | Fase | Stato |
 |---|---|
 | 0 · Struttura | in corso: separazione dei file, test e pubblicazione fatti; restano registro dei laboratori, indirizzi propri, pulizia |
-| 1 · Il ponte | da fare |
+| 1 · Il ponte | iniziata: home con Conoscenza e Tecnologia |
 | 2 · La classe | da fare |
 | 3 · La storia | da fare |
 | 4 · Nuovi laboratori | da fare |
@@ -43,6 +43,20 @@ sono identici pixel per pixel alla v07; nessun errore in console; 15 valori fisi
 9. **Messaggio se manca la grafica 3D.** Se il browser non offre WebGL (disattivato, vecchio,
    bloccato dall’amministratore), al posto della pagina vuota compare una spiegazione con cosa provare.
    Con WebGL attivo nulla cambia: il confronto con la v07 resta identico pixel per pixel.
+
+## 19 dicembre 2026 · Home
+
+Richiesta del docente: una home con Conoscenza e Tecnologia come scelte, un’immagine sopra e due righe sotto.
+
+10. **L’app si apre sulla home** (`openHome()` in `docs/js/app.js`): due schede con immagine,
+    titolo, numero di laboratori e due righe di descrizione. Il logo COSMOS riporta alla home.
+    I laboratori restano identici alla v07 (confronto pixel per pixel superato).
+11. **Immagine di Conoscenza** generata con gli stessi materiali 3D dell’app (Terra con luci notturne
+    e Luna): `strumenti/immagini/home-conoscenza.html` la rigenera. Per Tecnologia si usa
+    l’illustrazione del lancio già presente fra quelle delle missioni.
+12. **Conoscenza porta al primo laboratorio del menu** (Moti terrestri), come il pulsante in alto:
+    non esiste ancora un indice di Conoscenza.
+13. **La mappa dei mezzi** (sezione 6.1 della revisione) non è ancora fatta: resta in fase 1.
 
 ## Prossimi passi
 

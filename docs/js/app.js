@@ -1659,6 +1659,27 @@ function pickPath(value) {
   if (value[0] === 'h') openLab(7, +value.slice(1));
   else openLab(+value);
 }
+// Home: le due porte d'ingresso, Conoscenza e Tecnologia.
+function homePage() {
+  return `<div class="homeTop"><small>COSMOS　/　DALLA TERRA ALLO SPAZIO</small><h1>Da dove partiamo?</h1></div>
+<div class="homeCards">
+<button class="tile homeTile" onclick="openLab(lastKnow)"><div class="photo conoscenza" role="img" aria-label="La Terra e la Luna viste dallo spazio"></div>
+<div class="tileText"><small>8 LABORATORI　↗</small><h2>Conoscenza</h2>
+<p>Come si muovono la Terra, la Luna e i pianeti, e che cosa c’è intorno a noi.</p>
+<p>Le basi per capire quanto è grande la sfida di andare nello spazio.</p></div></button>
+<button class="tile homeTile" onclick="openLab(9)"><div class="photo set1" role="img" aria-label="Il lancio di uno Space Shuttle" style="background-position:99.6% 50%"></div>
+<div class="tileText"><small>3 LABORATORI · 24 MISSIONI　↗</small><h2>Tecnologia</h2>
+<p>Razzi, satelliti e comunicazioni: come funzionano e perché sono fatti così.</p>
+<p>Quasi settant’anni di esplorazioni, dal primo Sputnik alle sonde di oggi.</p></div></button>
+</div>`;
+}
+function openHome() {
+  openLab(9);
+  document.body.classList.add('home');
+  document.querySelector('nav').innerHTML =
+    '<button onclick="openLab(lastKnow)">Conoscenza</button><button onclick="openLab(9)">Tecnologia</button>';
+  $('catalog').innerHTML = homePage();
+}
 function indexPage() {
   $('catalog').innerHTML =
     `<div class="catTop"><div><small>COSMOS　 /　 OFFICINA SPAZIALE</small><h1>Tecnologia</h1></div><button onclick="openLab(7)">Esplorazioni　·　24 missioni　↗</button></div><div class="cards">${labTitles
@@ -2706,6 +2727,7 @@ const names = [
 ];
 
 function openLab(i, topic = -1) {
+  document.body.classList.remove('home');
   tech = topic;
   techMenu(i);
   mode = i;
@@ -3121,7 +3143,7 @@ new ResizeObserver(() => {
   web.setSize(cv.clientWidth, cv.clientHeight, false);
   dirty = true;
 }).observe(cv);
-openLab(9);
+openHome();
 requestAnimationFrame(loop);
 document.fonts.ready.then(() => {
   dirty = true;

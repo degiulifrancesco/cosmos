@@ -20,7 +20,7 @@ SEME = """(()=>{let a=20261219;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let 
 t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}})();"""
 
 STATI = [
-    ('00-catalogo', ''),
+    ('00-catalogo', 'openLab(9)'),  # dalla v08 l'app si apre sulla home, che la v07 non aveva
     ('01-orbite', 'openLab(0)'), ('02-caduta', 'openLab(1)'), ('03-terra-luna', 'openLab(2)'),
     ('04-stagioni', 'openLab(3)'), ('05-sistema-solare', 'openLab(4)'), ('06-interno', 'openLab(5)'),
     ('07-moti', 'openLab(6)'), ('08-esplorazioni', 'openLab(7)'), ('09-atmosfera', 'openLab(8)'),

@@ -1,0 +1,69 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><title>Immagine della home · Conoscenza</title>
+<!-- Genera docs/assets/home/conoscenza.jpg con gli stessi materiali 3D dell'app.
+     Si apre da un server locale sulla radice del repository:
+     http://localhost:8765/strumenti/immagini/home-conoscenza.html  e si salva una schermata 1600×900. -->
+<style>html,body{margin:0;background:#020811;overflow:hidden}canvas{display:block}</style>
+<canvas id="c" width="1600" height="900"></canvas>
+<script src="../../docs/lib/three.min.js"></script>
+<script>
+const T = THREE, W = 1600, H = 900;
+let seme = 20261219;
+const caso = () => { seme = (seme * 1664525 + 1013904223) >>> 0; return seme / 4294967296; };
+const web = new T.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+web.setPixelRatio(1); web.setSize(W, H, false); web.setClearColor(0x020811);
+const scene = new T.Scene(), camera = new T.PerspectiveCamera(24, W / H, 0.1, 400);
+camera.position.set(0, 0.3, 8.2); camera.lookAt(0, 0, 0);
+const loader = new T.TextureLoader();
+let attese = 0;
+const tex = src => { attese++; const x = loader.load('../../docs/assets/texture/' + src, () => { attese--; }); x.colorSpace = T.SRGBColorSpace; return x; };
+
+// stelle
+const stelle = [];
+for (let i = 0; i < 2600; i++) {
+  const u = caso() * 2 - 1, a = caso() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+  stelle.push(new T.Vector3(r * Math.cos(a), u, r * Math.sin(a)).multiplyScalar(150));
+}
+scene.add(new T.Points(new T.BufferGeometry().setFromPoints(stelle),
+  new T.PointsMaterial({ color: 0xbad6ff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.7 })));
+
+// luce del Sole da sinistra, leggermente da davanti
+const sole = new T.DirectionalLight(0xfff9f0, 3.6); sole.position.set(-5, 1.4, -1.2); scene.add(sole);
+scene.add(new T.AmbientLight(0xbfdcff, 0.12));
+
+// Terra: stessi materiali dell'app (luci notturne sul lato in ombra, bordo azzurro)
+const luci = tex('luci-notturne.png');
+const terra = new T.Mesh(new T.SphereGeometry(1, 128, 96),
+  new T.MeshPhongMaterial({ map: tex('terra.jpg'), shininess: 7, specular: 0x151515 }));
+terra.material.onBeforeCompile = shader => {
+  shader.uniforms.cities = { value: luci };
+  shader.fragmentShader = 'uniform sampler2D cities;\n' + shader.fragmentShader.replace('#include <opaque_fragment>', `
+  float day=dot(normal,directionalLights[0].direction);
+  float edge=pow(1.-max(0.,dot(normal,vec3(0.,0.,1.))),3.);
+  vec3 city=texture2D(cities,vMapUv).rgb;
+  outgoingLight=outgoingLight*mix(.09,1.,smoothstep(-.09,.12,day))*vec3(1.08,1.14,1.29)+city.r*vec3(4.,2.15,.85)*(1.-smoothstep(-.34,.04,day))+edge*vec3(.06,.32,.88)*smoothstep(-.65,.18,day);
+  #include <opaque_fragment>`);
+};
+const nubi = new T.Mesh(new T.SphereGeometry(1.007, 128, 96),
+  new T.MeshPhongMaterial({ map: tex('nuvole.png'), transparent: true, opacity: 0.62, depthWrite: false }));
+const alone = new T.Mesh(new T.SphereGeometry(1.033, 128, 96), new T.ShaderMaterial({
+  side: T.BackSide, transparent: true, depthWrite: false,
+  vertexShader: 'varying vec3 n;void main(){n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: 'varying vec3 n;void main(){gl_FragColor=vec4(.19,.57,1.,.88*smoothstep(.04,.26,abs(n.z)));}' }));
+const gruppo = new T.Group(); gruppo.add(terra, nubi, alone);
+gruppo.rotation.z = 23.44 * Math.PI / 180; terra.rotation.y = -2.75; nubi.rotation.y = -2.75;
+gruppo.position.set(1.05, -0.1, 0); scene.add(gruppo);
+
+// orbita della Luna, appena accennata, e Luna in alto a sinistra
+const orbita = []; for (let i = 0; i <= 360; i++) { const a = i * Math.PI / 180; orbita.push(new T.Vector3(Math.cos(a) * 3.4, 0, Math.sin(a) * 3.4)); }
+const anello = new T.Line(new T.BufferGeometry().setFromPoints(orbita), new T.LineBasicMaterial({ color: 0x93b7d9, transparent: true, opacity: 0.35 }));
+anello.rotation.x = 0.16; anello.rotation.z = 0.08; anello.position.copy(gruppo.position); scene.add(anello);
+const luna = new T.Mesh(new T.SphereGeometry(0.27, 96, 64), new T.MeshPhongMaterial({ map: tex('luna.jpg'), shininess: 0, specular: 0 }));
+const angoloLuna = 2.72;
+luna.position.set(gruppo.position.x + Math.cos(angoloLuna) * 3.4, gruppo.position.y, gruppo.position.z + Math.sin(angoloLuna) * 3.4);
+luna.position.applyAxisAngle(new T.Vector3(1, 0, 0), 0.16);
+luna.rotation.y = -1; scene.add(luna);
+
+function disegna() { if (attese > 0) return requestAnimationFrame(disegna); web.render(scene, camera); document.title = 'pronto'; }
+disegna();
+</script>
+</html>
