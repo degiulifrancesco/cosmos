@@ -99,7 +99,7 @@ function menu(lab) {
   let tecnica = lab.famiglia !== 'conoscenza';
   if (!tecnica) ultimaConoscenza = lab;
   let list = tecnica
-    ? '<option value="#/tecnologia">Menu Tecnologia</option><optgroup label="Laboratori">' +
+    ? '<option value="#/tecnologia">Menu Tecnologia</option><option value="#/mappa">Mappa dei mezzi</option><optgroup label="Laboratori">' +
       laboratoriTecnologia()
         .map(
           l =>

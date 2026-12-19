@@ -29,6 +29,9 @@ APERTURE = [
     ('#/esplorazioni?missione=apollo-11', "$('mission').querySelector('h1').textContent", 'Apollo 11'),
     ('#/esplorazioni/atterraggio-e-robotica', "tech + ' ' + subset.length", '3 7'),
     ('#/lab/stagioni?t=100', "Math.round(t)", 100),
+    ('#/mappa', "corrente.id + ' ' + document.querySelectorAll('.nodo').length + ' ' + document.querySelectorAll('.ramo').length", 'mappa 8 8'),
+    ('#/mappa?mezzo=superficie', "mezzoScelto.id + ' ' + $('mezzo').querySelectorAll('.esempi button').length", 'superficie 7'),
+    ('#/mappa?mezzo=lanciatori', "document.querySelector('.labLinks .jump').textContent", 'Razzi e propulsione'),
     ('#/lab/robotica', 'corrente.id', 'home'),  # in progetto: si torna alla home
     ('#/qualcosa/di/sconosciuto', 'corrente.id', 'home'),
 ]
@@ -96,6 +99,16 @@ async def main():
         await pg.go_forward()
         await pg.wait_for_timeout(600)
         esito(await pg.evaluate('corrente.id') == 'tecnologia', 'Avanti torna a Tecnologia')
+        # Dalla mappa a una missione e a un laboratorio.
+        await pg.evaluate("vai('#/mappa?mezzo=superficie')")
+        await pg.wait_for_timeout(500)
+        await pg.click('.esempi button:nth-child(6)')
+        await pg.wait_for_timeout(800)
+        titolo = await pg.evaluate("$('mission').querySelector('h1').textContent")
+        esito(titolo == 'Perseverance', f'dalla mappa alla missione: {titolo}')
+        await pg.go_back()
+        await pg.wait_for_timeout(600)
+        esito(await pg.evaluate("mezzoScelto && mezzoScelto.id") == 'superficie', 'Indietro torna alla mappa con la famiglia scelta')
         await pg.evaluate("vai('#/lab/stagioni');jumpSeason(2)")
         await pg.wait_for_timeout(1000)
         h = await pg.evaluate('location.hash')

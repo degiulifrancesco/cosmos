@@ -34,7 +34,7 @@ registra({
   tipo: 'pagina',
   famiglia: 'tecnologia',
   pagina() {
-    return `<div class="catTop"><div><small>COSMOS　 /　 OFFICINA SPAZIALE</small><h1>Tecnologia</h1></div><button onclick="vai('#/esplorazioni')">Esplorazioni　·　${flights.length} missioni　↗</button></div><div class="cards">${laboratoriTecnologia()
+    return `<div class="catTop"><div><small>COSMOS　 /　 OFFICINA SPAZIALE</small><h1>Tecnologia</h1></div><button onclick="vai('#/esplorazioni')">Esplorazioni　·　${flights.length} missioni　↗</button></div><button class="tile mapTile" onclick="vai('#/mappa')"><div class="tileText"><small>INIZIA DA QUI　↗</small><h2>Mappa dei mezzi</h2><p>Lanciatori, satelliti, sonde, rover: che cosa fanno, dove lavorano e quale problema devono risolvere.</p></div><div class="mapStrip" aria-hidden="true">${MEZZI.map(m => '<span><span ' + sfondo(m.immagine) + '></span><i>' + m.nome + '</i></span>').join('')}</div></button><div class="cards">${laboratoriTecnologia()
       .map(l => {
         let f = foglio(l.immagine);
         return (
