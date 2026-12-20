@@ -22,6 +22,9 @@ def data_uri(percorso):
 
 html = leggi('index.html')
 html = re.sub(r'<link rel="preload"[^>]*>\n?', '', html)
+# Icone: nel file unico resta solo quella vettoriale, incorporata; manifest e altre icone servono solo al sito.
+html = re.sub(r'<link rel="(?:manifest|apple-touch-icon)"[^>]*>\n?|<link rel="icon" href="[^"]+\.ico"[^>]*>\n?', '', html)
+html = html.replace('href="assets/icone/favicon.svg"', 'href="data:image/svg+xml;base64,' + base64.b64encode(leggi('assets/icone/favicon.svg', True)).decode('ascii') + '"')
 # Nel sito il catalogo dei satelliti si scarica all'apertura di Esplorazioni; nel file unico è già dentro.
 html = html.replace('<script src="js/core/registro.js">', '<script src="dati/satelliti.js"></script>\n<script src="js/core/registro.js">', 1)
 

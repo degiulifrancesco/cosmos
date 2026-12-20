@@ -1,0 +1,17 @@
+{
+  "name": "COSMOS · Dalla Terra allo spazio",
+  "short_name": "COSMOS",
+  "description": "Laboratori di astronomia e tecnologia spaziale per la scuola secondaria di primo grado.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#01050b",
+  "theme_color": "#01050b",
+  "icons": [
+    { "src": "assets/icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icone/icona-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/icone/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

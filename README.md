@@ -27,6 +27,8 @@ docs/                         il sito pubblicato da GitHub Pages; si modifica qu
   dati/satelliti.js           catalogo dei carichi utili (CelesTrak SATCAT, copia del 16/12/2026), scaricato
                               all’apertura di Esplorazioni
   assets/                     texture, immagini delle missioni, carattere IBM Plex Sans
+  assets/icone/               icone: favicon (SVG e ICO), icone per il manifest; i tre SVG sono i sorgenti
+  manifest.webmanifest        nome e icone per «Installa» / «Crea scorciatoia» di Chrome
 strumenti/
   build_offline.py            genera dist/cosmos-offline.html, il sito in un solo file
   estrai_v07.py               script usato una volta per ricavare docs/ dalla v07 (storico)

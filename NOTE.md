@@ -114,6 +114,16 @@ valori fisici e prova degli indirizzi superati; nessun errore in console.
     (7,7 km/s a 400 km come in Caduta e fuga, 3–22 minuti di ritardo per Marte, Webb sotto i −220 °C) sono
     coerenti con il resto dell’app.
 
+## 20 dicembre 2026 · Icone
+
+29. **Icona** derivata dal logo dell’intestazione (pianeta con orbita inclinata) con un satellite arancione chiaro
+    sull’orbita, su un quadrato blu notte con angoli arrotondati. Due disegni: completo da 48 px in su,
+    semplificato con tratti più spessi per 16–32 px e per la scheda del browser.
+30. **Sito**: favicon SVG e ICO, icona per iPhone e iPad, manifest con icone da 192 e 512 px (anche «maskable»):
+    con «Installa» o «Crea scorciatoia» di Chrome COSMOS si apre in una finestra propria con la sua icona.
+    Tolto l’errore 404 della favicon mancante. Titolo della scheda corretto in «COSMOS · Dalla Terra allo spazio»
+    (era «Terra e orbite», residuo di una versione precedente).
+
 ## Prossimi passi
 
 - Laboratorio **Energia nello spazio** (per i mezzi): potenza dei pannelli che cala con il quadrato della
